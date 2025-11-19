@@ -1,0 +1,40 @@
+[package]
+name = "collateral_vault"
+version = "0.1.0"
+description = "Created with Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+name = "collateral_vault"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=0.29.0"
+anchor-spl  = { version = "=0.29.0", features = ["token", "associated_token"] }
+
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+
+[programs.localnet]
+collateral_vault = "<9oujTx4zxKF79tbY8WSVAxcgTCyDe9vk654sofdFivak>"
+
+[provider]
+cluster = "localnet"
+wallet  = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn ts-node tests/run.ts"

@@ -1,0 +1,26 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[build]
+# Ensure SBF build is used
+sbf_out_dir = "target/deploy"
+
+[programs.localnet]
+collateral_vault = "9oujTx4zxKF79tbY8WSVAxcgTCyDe9vk654sofdFivak"
+
+[programs.devnet]
+collateral_vault = "DyrTSLcBo1UkUo62ahHva8z5WrYiBxVY51SqHf13L7hV"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run mocha -t 1000000 tests/"

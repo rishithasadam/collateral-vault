@@ -1,0 +1,21 @@
+{
+  "name": "collateral-vault-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:idl": "anchor build",
+    "test:ts": "ts-node --esm ./tests/run.ts",
+    "lint": "eslint . --ext .ts,.js"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.29.0",
+    "@solana/spl-token": "^0.3.8",
+    "@solana/web3.js": "^1.67.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.6",
+    "@types/node": "^20.4.2"
+  }
+}
